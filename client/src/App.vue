@@ -7,7 +7,16 @@
       aria-label="Primary"
     >
       <div class="sidebar-brand">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="brand-mark"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM12 12l9-5M12 12v10M12 12L3 7" />
         </svg>
         <div class="brand-text">
@@ -26,7 +35,16 @@
           class="nav-item"
           :title="iconsOnly ? navLabel(item) : undefined"
         >
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <path :d="item.icon" />
           </svg>
           <span class="nav-label">{{ navLabel(item) }}</span>
@@ -51,7 +69,15 @@
           :title="iconsOnly ? 'Expand sidebar' : 'Collapse sidebar'"
           @click="toggleCollapsed"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <path :d="iconsOnly ? 'M13 5l7 7-7 7M5 5l7 7-7 7' : 'M11 19l-7-7 7-7M19 19l-7-7 7-7'" />
           </svg>
           <span class="nav-label">{{ iconsOnly ? 'Expand' : 'Collapse' }}</span>
@@ -71,7 +97,14 @@
           :aria-expanded="drawerOpen"
           @click="drawerOpen = true"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -83,10 +116,7 @@
       </main>
     </div>
 
-    <ProfileDetailsModal
-      :is-open="showProfileDetails"
-      @close="showProfileDetails = false"
-    />
+    <ProfileDetailsModal :is-open="showProfileDetails" @close="showProfileDetails = false" />
 
     <TasksModal
       :is-open="showTasks"
@@ -118,7 +148,7 @@ export default {
     ProfileMenu,
     ProfileDetailsModal,
     TasksModal,
-    LanguageSwitcher
+    LanguageSwitcher,
   },
   setup() {
     const { currentUser } = useAuth()
@@ -131,12 +161,34 @@ export default {
     // Nav is data-driven: adding a page is one line. Labels reuse existing i18n keys
     // ('Reports' has no key in the locale files, so labelKey is null and `label` is used).
     const navItems = [
-      { to: '/', labelKey: 'nav.overview', exact: true, icon: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z' },
-      { to: '/inventory', labelKey: 'nav.inventory', icon: 'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8' },
-      { to: '/orders', labelKey: 'nav.orders', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2v0a2 2 0 01-2 2h-2a2 2 0 01-2-2zM9 12h6M9 16h6' },
-      { to: '/spending', labelKey: 'nav.finance', icon: 'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6' },
+      {
+        to: '/',
+        labelKey: 'nav.overview',
+        exact: true,
+        icon: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+      },
+      {
+        to: '/inventory',
+        labelKey: 'nav.inventory',
+        icon: 'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8',
+      },
+      {
+        to: '/orders',
+        labelKey: 'nav.orders',
+        icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2v0a2 2 0 01-2 2h-2a2 2 0 01-2-2zM9 12h6M9 16h6',
+      },
+      {
+        to: '/spending',
+        labelKey: 'nav.finance',
+        icon: 'M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6',
+      },
       { to: '/demand', labelKey: 'nav.demandForecast', icon: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
-      { to: '/reports', labelKey: null, label: 'Reports', icon: 'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6' }
+      {
+        to: '/reports',
+        labelKey: null,
+        label: 'Reports',
+        icon: 'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6',
+      },
     ]
     const navLabel = (item) => (item.labelKey ? t(item.labelKey) : item.label)
 
@@ -153,8 +205,12 @@ export default {
       collapsed.value = !collapsed.value
       localStorage.setItem(STORAGE_KEY, String(collapsed.value))
     }
-    const closeDrawer = () => { drawerOpen.value = false }
-    const onKeydown = (e) => { if (e.key === 'Escape') closeDrawer() }
+    const closeDrawer = () => {
+      drawerOpen.value = false
+    }
+    const onKeydown = (e) => {
+      if (e.key === 'Escape') closeDrawer()
+    }
 
     const narrowMq = window.matchMedia('(max-width: 899px)')
     const mobileMq = window.matchMedia('(max-width: 639px)')
@@ -201,18 +257,18 @@ export default {
     const deleteTask = async (taskId) => {
       try {
         // Check if it's a mock task (from currentUser)
-        const isMockTask = currentUser.value.tasks.some(t => t.id === taskId)
+        const isMockTask = currentUser.value.tasks.some((t) => t.id === taskId)
 
         if (isMockTask) {
           // Remove from mock tasks
-          const index = currentUser.value.tasks.findIndex(t => t.id === taskId)
+          const index = currentUser.value.tasks.findIndex((t) => t.id === taskId)
           if (index !== -1) {
             currentUser.value.tasks.splice(index, 1)
           }
         } else {
           // Remove from API tasks
           await api.deleteTask(taskId)
-          apiTasks.value = apiTasks.value.filter(t => t.id !== taskId)
+          apiTasks.value = apiTasks.value.filter((t) => t.id !== taskId)
         }
       } catch (err) {
         console.error('Failed to delete task:', err)
@@ -222,7 +278,7 @@ export default {
     const toggleTask = async (taskId) => {
       try {
         // Check if it's a mock task (from currentUser)
-        const mockTask = currentUser.value.tasks.find(t => t.id === taskId)
+        const mockTask = currentUser.value.tasks.find((t) => t.id === taskId)
 
         if (mockTask) {
           // Toggle mock task status
@@ -230,7 +286,7 @@ export default {
         } else {
           // Toggle API task
           const updatedTask = await api.toggleTask(taskId)
-          const index = apiTasks.value.findIndex(t => t.id === taskId)
+          const index = apiTasks.value.findIndex((t) => t.id === taskId)
           if (index !== -1) {
             apiTasks.value[index] = updatedTask
           }
@@ -256,9 +312,9 @@ export default {
       tasks,
       addTask,
       deleteTask,
-      toggleTask
+      toggleTask,
     }
-  }
+  },
 }
 </script>
 
@@ -266,8 +322,13 @@ export default {
 /* ===== Design tokens ===== */
 :root {
   /* spacing: 4px base scale */
-  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
-  --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
 
   /* color (existing slate palette) */
   --color-bg: #f8fafc;
@@ -293,14 +354,22 @@ export default {
   --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.25);
 
   /* shape and depth */
-  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.15);
 
   /* type */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  --text-xs: 12px; --text-sm: 14px; --text-base: 15px; --text-lg: 18px; --text-xl: 24px;
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 24px;
 
   /* layout */
   --sidebar-width: 240px;
@@ -418,7 +487,9 @@ body {
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .nav-item:hover,
@@ -603,7 +674,9 @@ body {
 
 /* Narrow screens: icons-only is applied by JS (.is-collapsed). Mobile: off-canvas drawer. */
 @media (max-width: 639px) {
-  :root { --header-offset: var(--mobile-bar-height); }
+  :root {
+    --header-offset: var(--mobile-bar-height);
+  }
 
   .sidebar.is-mobile {
     position: fixed;
@@ -671,7 +744,9 @@ body {
 }
 
 .stat-card {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
@@ -695,10 +770,18 @@ body {
   letter-spacing: -0.025em;
 }
 
-.stat-card.warning .stat-value { color: var(--color-warning); }
-.stat-card.success .stat-value { color: var(--color-success); }
-.stat-card.danger .stat-value { color: var(--color-danger); }
-.stat-card.info .stat-value { color: var(--color-accent); }
+.stat-card.warning .stat-value {
+  color: var(--color-warning);
+}
+.stat-card.success .stat-value {
+  color: var(--color-success);
+}
+.stat-card.danger .stat-value {
+  color: var(--color-danger);
+}
+.stat-card.info .stat-value {
+  color: var(--color-accent);
+}
 
 .card {
   margin-bottom: var(--space-5);
@@ -770,11 +853,31 @@ tbody tr:hover {
   letter-spacing: 0.025em;
 }
 
-.badge.success, .badge.increasing { background: #d1fae5; color: #065f46; }
-.badge.warning, .badge.medium { background: #fed7aa; color: #92400e; }
-.badge.danger, .badge.decreasing, .badge.high { background: #fecaca; color: #991b1b; }
-.badge.info, .badge.low { background: #dbeafe; color: #1e40af; }
-.badge.stable { background: #e0e7ff; color: #3730a3; }
+.badge.success,
+.badge.increasing {
+  background: #d1fae5;
+  color: #065f46;
+}
+.badge.warning,
+.badge.medium {
+  background: #fed7aa;
+  color: #92400e;
+}
+.badge.danger,
+.badge.decreasing,
+.badge.high {
+  background: #fecaca;
+  color: #991b1b;
+}
+.badge.info,
+.badge.low {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.badge.stable {
+  background: #e0e7ff;
+  color: #3730a3;
+}
 
 .loading {
   text-align: center;
@@ -803,6 +906,9 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sidebar, .nav-item { transition: none; }
+  .sidebar,
+  .nav-item {
+    transition: none;
+  }
 }
 </style>

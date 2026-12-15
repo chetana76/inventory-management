@@ -62,7 +62,11 @@
         title="Reset all filters"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+          <path
+            fill-rule="evenodd"
+            d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+            clip-rule="evenodd"
+          />
         </svg>
       </button>
     </div>
@@ -82,7 +86,7 @@ export default {
       selectedCategory,
       selectedStatus,
       hasActiveFilters,
-      resetFilters
+      resetFilters,
     } = useFilters()
 
     const { t } = useI18n()
@@ -94,9 +98,9 @@ export default {
       selectedCategory,
       selectedStatus,
       hasActiveFilters,
-      resetFilters
+      resetFilters,
     }
-  }
+  },
 }
 </script>
 
@@ -152,7 +156,9 @@ export default {
   color: var(--color-text);
   background: var(--color-surface);
   cursor: pointer;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
   font-weight: 500;
   min-width: 140px;
 }
@@ -199,8 +205,19 @@ export default {
 }
 
 @media (max-width: 639px) {
-  .filters-container { padding: 0 var(--space-4); align-items: flex-start; }
-  .filter-group { flex: 1 1 140px; flex-direction: column; align-items: stretch; gap: var(--space-1); }
-  .filter-select { min-width: 0; width: 100%; }
+  .filters-container {
+    padding: 0 var(--space-4);
+    align-items: flex-start;
+  }
+  .filter-group {
+    flex: 1 1 140px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+  .filter-select {
+    min-width: 0;
+    width: 100%;
+  }
 }
 </style>
